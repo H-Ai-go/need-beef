@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>体育场景定制健身餐服务平台</title>
+    <style>
+        /* 内联CSS确保兼容性 */
+        * { 
+            box-sizing: border-box; 
+            margin: 0;
+            padding: 0;
+        }
+        
+        html, body { 
+            height: 100%; 
+            font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+            background: #0f172a;
+            background: radial-gradient(1200px 600px at 20% -10%, #1f2937 0%, #0f172a 60%);
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 720px;
+            margin: 32px auto;
+            padding: 0 16px;
+        }
+        
+        h1 { 
+            font-size: 28px; 
+            margin: 0 0 16px; 
+            text-align: center; 
+            color: #e5e7eb;
+        }
+        
+        h2 { 
+            font-size: 20px; 
+            margin: 0 0 12px; 
+            color: #e5e7eb;
+        }
+        
+        h3 { 
+            font-size: 18px; 
+            margin: 0 0 10px; 
+            color: #e5e7eb;
+        }
+        
+        .card {
+            background: rgba(255,255,255,0.02);
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 16px;
+            backdrop-filter: blur(6px);
+        }
+        
+        fieldset {
+            border: 1px solid #1f2937;
+            border-radius: 10px;
+            margin: 0 0 12px;
+            padding: 8px 12px 10px;
+        }
+        
+        legend { 
+            color: #9ca3af; 
+            font-size: 12px; 
+            padding: 0 4px; 
+        }
+        
+        .radio { 
+            margin-right: 16px; 
+            cursor: pointer; 
+            display: inline-block;
+        }
+        
+        .field { 
+            display: block; 
+            margin: 12px 0; 
+        }
+        
+        .field > span { 
+            display: block;
+            color: #9ca3af; 
+            font-size: 12px; 
+            margin-bottom: 4px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #1f2937;
+            background: #0b1220;
+            color: #e5e7eb;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        input:focus, select:focus { 
+            border-color: #334155; 
+        }
+        
+        .primary {
+            margin-top: 8px;
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #22c55e;
+            background: linear-gradient(180deg, #22c55e, #16a34a);
+            color: #052e16;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        .primary:hover { 
+            background: #16a34a;
+            filter: brightness(1.04); 
+        }
+        
+        .primary:active { 
+            transform: translateY(1px); 
+        }
+        
+        .hidden { 
+            display: none; 
+        }
+        
+        .result-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #1f2937;
+        }
+        
+        .result-row strong { 
+            font-size: 18px; 
+            color: #e5e7eb;
+        }
+        
+        .tips { 
+            color: #9ca3af; 
+            margin-top: 10px; 
+            line-height: 1.5; 
+        }
+        
+        footer { 
+            color: #9ca3af; 
+            text-align: center; 
+            margin-top: 12px; 
+            font-size: 12px; 
+        }
+        
+        .error {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        
+        .button-group .primary {
+            flex: 1;
+            margin-top: 0;
+        }
+        
+        .exercise-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #1f2937;
+        }
+        
+        .exercise-item:last-child {
+            border-bottom: none;
+        }
+        
+        .exercise-info {
+            flex: 1;
+        }
+        
+        .exercise-name {
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+        
+        .exercise-details {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+        
+        .exercise-calories {
+            font-weight: 600;
+            color: #22c55e;
+        }
+        
+        .remove-exercise {
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+        
+        .remove-exercise:hover {
+            background: #dc2626;
+        }
+        
+        /* 微信浏览器特殊样式 */
+        .wechat-browser body {
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .wechat-browser .container {
+            padding: 0 12px;
+        }
+        
+        /* 移动端适配 */
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 12px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .result-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .exercise-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .exercise-calories {
+                margin-top: 4px;
+            }
+        }
+        
+        /* 二维码弹窗样式 */
+        .qr-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .qr-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+            position: relative;
+        }
+        
+        .qr-content h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .qr-content img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+        }
+        
+        .qr-content p {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .qr-close {
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 16px;
+        }
+        
+        .qr-close:hover {
+            background: #dc2626;
+        }
+        
+        .share-url {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            word-break: break-all;
+            font-size: 12px;
+            color: #333;
+        }
+        
+        .success-box {
+            background: #d1fae5;
+            border: 1px solid #10b981;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 16px 0;
+            color: #065f46;
+        }
+        
+        .success-box h4 {
+            margin: 0 0 8px 0;
+            color: #065f46;
+        }
+        
+        .success-box p {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+    <meta name="description" content="专业的体育场景定制健身餐服务平台，为运动员和健身爱好者提供个性化的营养方案">
+    <meta name="keywords" content="健身餐,营养定制,体育,运动员,健康饮食">
+    <meta name="author" content="体育场景定制健身餐服务平台">
+    <!-- 兼容性检测和降级处理 -->
+    <script>
+        // 浏览器兼容性检测
+        (function() {
+            var ua = navigator.userAgent.toLowerCase();
+            var isWeChat = ua.indexOf('micromessenger') !== -1;
+            var isBaidu = ua.indexOf('baiduboxapp') !== -1 || ua.indexOf('baidubrowser') !== -1;
+            var isQQ = ua.indexOf('qq') !== -1;
+            var isUC = ua.indexOf('ucbrowser') !== -1;
+            var isSogou = ua.indexOf('sogou') !== -1;
+            var is360 = ua.indexOf('360') !== -1;
+            var isOldIE = ua.indexOf('msie') !== -1 || ua.indexOf('trident') !== -1;
+            
+            // 添加浏览器标识类
+            var html = document.documentElement;
+            if (isWeChat) html.className += ' wechat-browser';
+            if (isBaidu) html.className += ' baidu-browser';
+            if (isQQ) html.className += ' qq-browser';
+            if (isUC) html.className += ' uc-browser';
+            if (isSogou) html.className += ' sogou-browser';
+            if (is360) html.className += ' browser-360';
+            if (isOldIE) html.className += ' old-browser';
+            
+            // 检测ES6支持
+            var supportsES6 = (function() {
+                try {
+                    new Function('(a = 0) => a');
+                    return true;
+                } catch (err) {
+                    return false;
+                }
+            })();
+            
+            if (!supportsES6) {
+                html.className += ' no-es6';
+            }
+            
+            // 检测CSS Grid支持
+            var supportsGrid = false;
+            try {
+                supportsGrid = CSS.supports && CSS.supports('display', 'grid');
+            } catch (e) {
+                supportsGrid = false;
+            }
+            if (!supportsGrid) {
+                html.className += ' no-grid';
+            }
+            
+            // 检测Flexbox支持
+            var supportsFlexbox = false;
+            try {
+                supportsFlexbox = CSS.supports && CSS.supports('display', 'flex');
+            } catch (e) {
+                supportsFlexbox = false;
+            }
+            if (!supportsFlexbox) {
+                html.className += ' no-flexbox';
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>🏃‍♂️ 体育场景定制健身餐服务平台</h1>
+        
+        <!-- 服务器部署成功提示 -->
+        <div class="success-box" id="serverSuccess">
+            <h4>🎉 服务器部署成功</h4>
+            <p>平台已成功部署到免费服务器，支持微信扫码和移动端访问！</p>
+        </div>
+        
+        <!-- 用户信息输入 -->
+        <div class="card">
+            <h2>个人信息</h2>
+            <div class="field">
+                <span>姓名</span>
+                <input type="text" id="userName" placeholder="请输入您的姓名">
+            </div>
+            <div class="field">
+                <span>年龄</span>
+                <input type="number" id="userAge" placeholder="请输入年龄" min="1" max="100">
+            </div>
+            <div class="field">
+                <span>身高 (cm)</span>
+                <input type="number" id="userHeight" placeholder="请输入身高" min="100" max="250">
+            </div>
+            <div class="field">
+                <span>体重 (kg)</span>
+                <input type="number" id="userWeight" placeholder="请输入体重" min="30" max="200" step="0.1">
+            </div>
+            <div class="field">
+                <span>性别</span>
+                <fieldset>
+                    <label class="radio">
+                        <input type="radio" name="gender" value="male" checked>
+                        男性
+                    </label>
+                    <label class="radio">
+                        <input type="radio" name="gender" value="female">
+                        女性
+                    </label>
+                </fieldset>
+            </div>
+            <div class="field">
+                <span>运动类型</span>
+                <select id="sportType">
+                    <option value="endurance">耐力运动 (跑步、游泳、骑行)</option>
+                    <option value="strength">力量训练 (举重、健身)</option>
+                    <option value="team">团队运动 (足球、篮球、排球)</option>
+                    <option value="combat">格斗运动 (拳击、跆拳道)</option>
+                    <option value="gymnastics">体操运动 (体操、瑜伽、舞蹈)</option>
+                    <option value="general">一般健身</option>
+                </select>
+            </div>
+            <div class="field">
+                <span>训练强度</span>
+                <fieldset>
+                    <label class="radio">
+                        <input type="radio" name="intensity" value="low" checked>
+                        低强度 (每周1-2次)
+                    </label>
+                    <label class="radio">
+                        <input type="radio" name="intensity" value="medium">
+                        中强度 (每周3-4次)
+                    </label>
+                    <label class="radio">
+                        <input type="radio" name="intensity" value="high">
+                        高强度 (每周5-6次)
+                    </label>
+                    <label class="radio">
+                        <input type="radio" name="intensity" value="professional">
+                        专业级 (每天训练)
+                    </label>
+                </fieldset>
+            </div>
+            <div class="field">
+                <span>目标</span>
+                <fieldset>
+                    <label class="radio">
+                        <input type="radio" name="goal" value="weight_loss" checked>
+                        减脂
+                    </label>
+                    <label class="radio">
+                        <input type="radio" name="goal" value="muscle_gain">
+                        增肌
+                    </label>
+                    <label class="radio">
+                        <input type="radio" name="goal" value="maintenance">
+                        维持
+                    </label>
+                    <label class="radio">
+                        <input type="radio" name="goal" value="performance">
+                        提升表现
+                    </label>
+                </fieldset>
+            </div>
+            <button class="primary" onclick="calculateNutrition()">生成营养方案</button>
+        </div>
+
+        <!-- 营养方案结果 -->
+        <div id="nutritionResult" class="card hidden">
+            <h2>您的专属营养方案</h2>
+            <div id="nutritionContent"></div>
+        </div>
+
+        <!-- 运动记录 -->
+        <div class="card">
+            <h2>今日运动记录</h2>
+            <div class="field">
+                <span>运动类型</span>
+                <select id="exerciseType">
+                    <option value="running">跑步</option>
+                    <option value="cycling">骑行</option>
+                    <option value="swimming">游泳</option>
+                    <option value="weightlifting">举重</option>
+                    <option value="yoga">瑜伽</option>
+                    <option value="basketball">篮球</option>
+                    <option value="football">足球</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+            <div class="field">
+                <span>运动时长 (分钟)</span>
+                <input type="number" id="exerciseDuration" placeholder="请输入运动时长" min="1" max="300">
+            </div>
+            <div class="field">
+                <span>运动强度</span>
+                <select id="exerciseIntensity">
+                    <option value="low">低强度</option>
+                    <option value="medium">中强度</option>
+                    <option value="high">高强度</option>
+                </select>
+            </div>
+            <button class="primary" onclick="addExercise()">添加运动</button>
+            <div id="exerciseList" style="margin-top: 16px;">
+                <p style="color: #9ca3af; text-align: center; margin: 20px 0;">暂无运动记录</p>
+            </div>
+        </div>
+
+        <!-- 分享功能 -->
+        <div class="card">
+            <h2>分享您的方案</h2>
+            <div class="button-group">
+                <button class="primary" onclick="sharePlan()">📤 分享营养方案</button>
+                <button class="primary" onclick="exportData()">💾 导出数据</button>
+                <button class="primary" onclick="generateQR()">📱 生成二维码</button>
+            </div>
+            <div id="shareResult" class="hidden" style="margin-top: 16px; padding: 12px; background: rgba(34, 197, 94, 0.1); border-radius: 8px; border: 1px solid rgba(34, 197, 94, 0.3);">
+                <p id="shareText"></p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 体育场景定制健身餐服务平台 | 专业 · 科学 · 个性化</p>
+        </footer>
+    </div>
+
+    <script>
+        // 全局变量 (ES5兼容)
+        var exercises = [];
+        var currentMeal = 'breakfast';
+        var chatOpen = false;
+
+        // 食物营养成分数据库
+        var foodDatabase = {
+            // 早餐食物
+            oatmeal: { name: '燕麦粥', calories: 389, protein: 16.9, carbs: 66.3, fat: 6.9 },
+            eggs: { name: '鸡蛋', calories: 155, protein: 13, carbs: 1.1, fat: 11 },
+            bread: { name: '全麦面包', calories: 247, protein: 13.4, carbs: 41.3, fat: 4.2 },
+            milk: { name: '牛奶', calories: 42, protein: 3.4, carbs: 5, fat: 1 },
+            banana: { name: '香蕉', calories: 89, protein: 1.1, carbs: 22.8, fat: 0.3 },
+            yogurt: { name: '酸奶', calories: 59, protein: 10, carbs: 3.6, fat: 0.4 },
+            
+            // 午餐食物
+            chicken: { name: '鸡胸肉', calories: 165, protein: 31, carbs: 0, fat: 3.6 },
+            rice: { name: '米饭', calories: 130, protein: 2.7, carbs: 28, fat: 0.3 },
+            vegetables: { name: '蔬菜', calories: 25, protein: 2.9, carbs: 4.6, fat: 0.2 },
+            fish: { name: '鱼类', calories: 206, protein: 22, carbs: 0, fat: 12 },
+            pasta: { name: '意面', calories: 131, protein: 5, carbs: 25, fat: 1.1 },
+            salad: { name: '沙拉', calories: 20, protein: 1.2, carbs: 4, fat: 0.2 },
+            
+            // 晚餐食物
+            salmon: { name: '三文鱼', calories: 208, protein: 25, carbs: 0, fat: 12 },
+            quinoa: { name: '藜麦', calories: 120, protein: 4.4, carbs: 22, fat: 1.9 },
+            broccoli: { name: '西兰花', calories: 34, protein: 2.8, carbs: 6.6, fat: 0.4 },
+            sweet_potato: { name: '红薯', calories: 86, protein: 1.6, carbs: 20, fat: 0.1 },
+            tofu: { name: '豆腐', calories: 76, protein: 8, carbs: 1.9, fat: 4.8 },
+            spinach: { name: '菠菜', calories: 23, protein: 2.9, carbs: 3.6, fat: 0.4 },
+            
+            // 加餐食物
+            nuts: { name: '坚果', calories: 607, protein: 20, carbs: 21, fat: 54 },
+            fruit: { name: '水果', calories: 52, protein: 0.3, carbs: 13.8, fat: 0.2 },
+            protein_bar: { name: '蛋白棒', calories: 200, protein: 20, carbs: 15, fat: 6 },
+            cheese: { name: '奶酪', calories: 113, protein: 7, carbs: 1, fat: 9 },
+            trail_mix: { name: '混合坚果', calories: 462, protein: 13.8, carbs: 44.9, fat: 29.8 },
+            smoothie: { name: '蛋白奶昔', calories: 150, protein: 25, carbs: 8, fat: 2 }
+        };
+
+        // 计算基础代谢率 (BMR)
+        function calculateBMR(age, height, weight, gender) {
+            if (gender === 'male') {
+                return 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age);
+            } else {
+                return 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);
+            }
+        }
+
+        // 计算总消耗热量 (TDEE)
+        function calculateTDEE(bmr, intensity) {
+            var activityMultipliers = {
+                'low': 1.375,
+                'medium': 1.55,
+                'high': 1.725,
+                'professional': 1.9
+            };
+            return bmr * activityMultipliers[intensity];
+        }
+
+        // 根据目标调整热量
+        function adjustCaloriesForGoal(tdee, goal) {
+            var goalAdjustments = {
+                'weight_loss': 0.8,
+                'muscle_gain': 1.2,
+                'maintenance': 1.0,
+                'performance': 1.1
+            };
+            return Math.round(tdee * goalAdjustments[goal]);
+        }
+
+        // 计算营养方案
+        function calculateNutrition() {
+            var name = document.getElementById('userName').value;
+            var age = parseInt(document.getElementById('userAge').value);
+            var height = parseInt(document.getElementById('userHeight').value);
+            var weight = parseFloat(document.getElementById('userWeight').value);
+            var gender = document.querySelector('input[name="gender"]:checked').value;
+            var sportType = document.getElementById('sportType').value;
+            var intensity = document.querySelector('input[name="intensity"]:checked').value;
+            var goal = document.querySelector('input[name="goal"]:checked').value;
+
+            if (!name || !age || !height || !weight) {
+                alert('请填写完整的个人信息');
+                return;
+            }
+
+            // 计算BMR和TDEE
+            var bmr = calculateBMR(age, height, weight, gender);
+            var tdee = calculateTDEE(bmr, intensity);
+            var targetCalories = adjustCaloriesForGoal(tdee, goal);
+
+            // 计算BMI
+            var bmi = (weight / Math.pow(height / 100, 2)).toFixed(1);
+
+            // 根据运动类型调整营养比例
+            var proteinRatio, carbRatio, fatRatio;
+            switch(sportType) {
+                case 'endurance':
+                    proteinRatio = 0.15;
+                    carbRatio = 0.60;
+                    fatRatio = 0.25;
+                    break;
+                case 'strength':
+                    proteinRatio = 0.25;
+                    carbRatio = 0.45;
+                    fatRatio = 0.30;
+                    break;
+                case 'team':
+                    proteinRatio = 0.20;
+                    carbRatio = 0.55;
+                    fatRatio = 0.25;
+                    break;
+                case 'combat':
+                    proteinRatio = 0.22;
+                    carbRatio = 0.50;
+                    fatRatio = 0.28;
+                    break;
+                case 'gymnastics':
+                    proteinRatio = 0.18;
+                    carbRatio = 0.55;
+                    fatRatio = 0.27;
+                    break;
+                default:
+                    proteinRatio = 0.20;
+                    carbRatio = 0.50;
+                    fatRatio = 0.30;
+            }
+
+            var proteinCalories = targetCalories * proteinRatio;
+            var carbCalories = targetCalories * carbRatio;
+            var fatCalories = targetCalories * fatRatio;
+
+            var proteinGrams = Math.round(proteinCalories / 4);
+            var carbGrams = Math.round(carbCalories / 4);
+            var fatGrams = Math.round(fatCalories / 9);
+
+            // 生成营养方案HTML
+            var nutritionHTML = '<div class="result-row">' +
+                '<strong>基础信息</strong>' +
+                '<span>' + name + ' | ' + age + '岁 | ' + height + 'cm | ' + weight + 'kg | BMI: ' + bmi + '</span>' +
+                '</div>' +
+                '<div class="result-row">' +
+                '<strong>运动类型</strong>' +
+                '<span>' + document.getElementById('sportType').selectedOptions[0].text + '</span>' +
+                '</div>' +
+                '<div class="result-row">' +
+                '<strong>训练强度</strong>' +
+                '<span>' + document.querySelector('input[name="intensity"]:checked').nextSibling.textContent.trim() + '</span>' +
+                '</div>' +
+                '<div class="result-row">' +
+                '<strong>目标</strong>' +
+                '<span>' + document.querySelector('input[name="goal"]:checked').nextSibling.textContent.trim() + '</span>' +
+                '</div>' +
+                '<div class="result-row">' +
+                '<strong>基础代谢率 (BMR)</strong>' +
+                '<span>' + Math.round(bmr) + ' 卡路里/天</span>' +
+                '</div>' +
+                '<div class="result-row">' +
+                '<strong>总消耗热量 (TDEE)</strong>' +
+                '<span>' + Math.round(tdee) + ' 卡路里/天</span>' +
+                '</div>' +
+                '<div class="result-row">' +
+                '<strong>目标热量</strong>' +
+                '<span>' + targetCalories + ' 卡路里/天</span>' +
+                '</div>' +
+                '<div class="result-row">' +
+                '<strong>蛋白质需求</strong>' +
+                '<span>' + proteinGrams + ' 克/天 (' + Math.round(proteinRatio * 100) + '%)</span>' +
+                '</div>' +
+                '<div class="result-row">' +
+                '<strong>碳水化合物需求</strong>' +
+                '<span>' + carbGrams + ' 克/天 (' + Math.round(carbRatio * 100) + '%)</span>' +
+                '</div>' +
+                '<div class="result-row">' +
+                '<strong>脂肪需求</strong>' +
+                '<span>' + fatGrams + ' 克/天 (' + Math.round(fatRatio * 100) + '%)</span>' +
+                '</div>' +
+                '<div class="tips">' +
+                '<strong>营养建议：</strong><br>' +
+                '• 运动前1-2小时补充碳水化合物<br>' +
+                '• 运动后30分钟内补充蛋白质<br>' +
+                '• 保持充足的水分摄入<br>' +
+                '• 根据训练强度调整饮食计划' +
+                '</div>';
+
+            document.getElementById('nutritionContent').innerHTML = nutritionHTML;
+            document.getElementById('nutritionResult').classList.remove('hidden');
+        }
+
+        // 添加运动记录
+        function addExercise() {
+            var type = document.getElementById('exerciseType').value;
+            var duration = parseInt(document.getElementById('exerciseDuration').value);
+            var intensity = document.getElementById('exerciseIntensity').value;
+
+            if (!duration || duration <= 0) {
+                alert('请输入有效的运动时长');
+                return;
+            }
+
+            // 计算消耗的卡路里（简化计算）
+            var weight = parseFloat(document.getElementById('userWeight').value) || 70;
+            var caloriesPerMinute = {
+                'low': 3,
+                'medium': 6,
+                'high': 9
+            };
+            var calories = Math.round(duration * caloriesPerMinute[intensity] * (weight / 70));
+
+            var exercise = {
+                type: document.getElementById('exerciseType').selectedOptions[0].text,
+                duration: duration,
+                intensity: intensity,
+                calories: calories,
+                id: Date.now()
+            };
+
+            exercises.push(exercise);
+            updateExerciseList();
+            
+            // 清空输入
+            document.getElementById('exerciseDuration').value = '';
+        }
+
+        // 更新运动记录列表
+        function updateExerciseList() {
+            var list = document.getElementById('exerciseList');
+            
+            if (exercises.length === 0) {
+                list.innerHTML = '<p style="color: #9ca3af; text-align: center; margin: 20px 0;">暂无运动记录</p>';
+                return;
+            }
+
+            var totalCalories = 0;
+            var totalDuration = 0;
+            for (var i = 0; i < exercises.length; i++) {
+                totalCalories += exercises[i].calories;
+                totalDuration += exercises[i].duration;
+            }
+            
+            var html = '<div style="margin-bottom: 16px;">' +
+                '<h4>今日运动总览</h4>' +
+                '<p>总时长: ' + totalDuration + ' 分钟</p>' +
+                '<p>消耗热量: ' + totalCalories + ' 卡路里</p>' +
+                '</div>';
+
+            for (var i = 0; i < exercises.length; i++) {
+                var exercise = exercises[i];
+                html += '<div class="exercise-item">' +
+                    '<div class="exercise-info">' +
+                    '<div class="exercise-name">' + exercise.type + '</div>' +
+                    '<div class="exercise-details">' + exercise.duration + '分钟 | ' + exercise.intensity + '强度</div>' +
+                    '</div>' +
+                    '<div class="exercise-calories">' + exercise.calories + '卡</div>' +
+                    '<button class="remove-exercise" onclick="removeExercise(' + exercise.id + ')">删除</button>' +
+                    '</div>';
+            }
+
+            list.innerHTML = html;
+        }
+
+        // 删除运动记录
+        function removeExercise(id) {
+            var newExercises = [];
+            for (var i = 0; i < exercises.length; i++) {
+                if (exercises[i].id !== id) {
+                    newExercises.push(exercises[i]);
+                }
+            }
+            exercises = newExercises;
+            updateExerciseList();
+        }
+
+        // 分享方案
+        function sharePlan() {
+            var userName = document.getElementById('userName').value || '用户';
+            var userAge = document.getElementById('userAge').value || '未知';
+            var userHeight = document.getElementById('userHeight').value || '未知';
+            var userWeight = document.getElementById('userWeight').value || '未知';
+            var sportType = document.getElementById('sportType').selectedOptions[0].text;
+            var intensity = document.querySelector('input[name="intensity"]:checked').nextSibling.textContent.trim();
+            var goal = document.querySelector('input[name="goal"]:checked').nextSibling.textContent.trim();
+            
+            var exerciseText = '暂无运动记录';
+            if (exercises.length > 0) {
+                exerciseText = '';
+                for (var i = 0; i < exercises.length; i++) {
+                    exerciseText += '• ' + exercises[i].type + ' - ' + exercises[i].duration + '分钟 (' + exercises[i].calories + '卡路里)\n';
+                }
+            }
+            
+            var shareText = '🏃‍♂️ 体育场景定制健身餐服务平台\n\n' +
+                '👤 用户信息：\n' +
+                '姓名：' + userName + '\n' +
+                '年龄：' + userAge + '岁\n' +
+                '身高：' + userHeight + 'cm\n' +
+                '体重：' + userWeight + 'kg\n\n' +
+                '🏃 运动信息：\n' +
+                '运动类型：' + sportType + '\n' +
+                '训练强度：' + intensity + '\n' +
+                '目标：' + goal + '\n\n' +
+                '📊 今日运动记录：\n' + exerciseText + '\n' +
+                '💡 快来使用这个专业的健身餐定制平台吧！\n' +
+                '🌐 访问地址：' + window.location.href;
+            
+            document.getElementById('shareText').textContent = shareText;
+            document.getElementById('shareResult').classList.remove('hidden');
+            
+            // 尝试使用Web Share API
+            if (navigator.share) {
+                navigator.share({
+                    title: '我的健身餐定制方案',
+                    text: shareText,
+                    url: window.location.href
+                }).catch(function(err) {
+                    console.log('分享失败:', err);
+                });
+            } else {
+                // 复制到剪贴板
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(shareText).then(function() {
+                        alert('方案已复制到剪贴板！');
+                    }).catch(function() {
+                        alert('请手动复制分享内容');
+                    });
+                } else {
+                    alert('请手动复制分享内容');
+                }
+            }
+        }
+
+        // 导出数据
+        function exportData() {
+            var data = {
+                userInfo: {
+                    name: document.getElementById('userName').value,
+                    age: document.getElementById('userAge').value,
+                    height: document.getElementById('userHeight').value,
+                    weight: document.getElementById('userWeight').value,
+                    gender: document.querySelector('input[name="gender"]:checked').value,
+                    sportType: document.getElementById('sportType').value,
+                    intensity: document.querySelector('input[name="intensity"]:checked').value,
+                    goal: document.querySelector('input[name="goal"]:checked').value
+                },
+                exercises: exercises,
+                exportDate: new Date().toISOString(),
+                serverUrl: window.location.href
+            };
+            
+            var dataStr = JSON.stringify(data, null, 2);
+            var dataBlob = new Blob([dataStr], {type: 'application/json'});
+            var url = URL.createObjectURL(dataBlob);
+            
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = '健身餐方案_' + new Date().toISOString().split('T')[0] + '.json';
+            link.click();
+            
+            URL.revokeObjectURL(url);
+        }
+
+        // 生成二维码 - 服务器版本
+        function generateQR() {
+            // 获取当前页面的URL
+            var currentUrl = window.location.href;
+            
+            // 生成二维码URL
+            var qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(currentUrl);
+            
+            showQRModal(qrUrl, currentUrl);
+        }
+        
+        // 显示二维码弹窗
+        function showQRModal(qrImageUrl, shareUrl) {
+            // 移除已存在的弹窗
+            var existingModal = document.getElementById('qrModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            
+            var modal = document.createElement('div');
+            modal.id = 'qrModal';
+            modal.className = 'qr-modal';
+            
+            var content = '<div class="qr-content">' +
+                '<h3>📱 扫描二维码访问平台</h3>' +
+                '<img src="' + qrImageUrl + '" alt="二维码">' +
+                '<p>用微信或其他扫码工具扫描二维码即可访问</p>' +
+                '<div class="share-url">' + shareUrl + '</div>' +
+                '<button class="qr-close" onclick="closeQRModal()">×</button>' +
+                '</div>';
+            
+            modal.innerHTML = content;
+            document.body.appendChild(modal);
+        }
+        
+        // 关闭二维码弹窗
+        function closeQRModal() {
+            var modal = document.getElementById('qrModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // 页面加载完成后的初始化
+        if (document.addEventListener) {
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('健身餐定制平台已加载完成 - 服务器版本');
+                
+                // 检测微信浏览器并显示提示
+                var ua = navigator.userAgent.toLowerCase();
+                if (ua.indexOf('micromessenger') !== -1) {
+                    console.log('检测到微信浏览器');
+                }
+                
+                // 显示服务器部署成功信息
+                console.log('服务器部署成功，支持微信扫码访问');
+            });
+        } else if (document.attachEvent) {
+            document.attachEvent('onreadystatechange', function() {
+                if (document.readyState === 'complete') {
+                    console.log('健身餐定制平台已加载完成 - 服务器版本');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
